@@ -1,0 +1,1610 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERDEK Şehir Rehberi | Marmara'nın İncisi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#081528',
+                            900: '#0B1D36',
+                            800: '#0E233F',
+                            700: '#163359',
+                            600: '#1E467A'
+                        },
+                        ocean: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            500: '#1D64D8',
+                            600: '#1652B8',
+                            700: '#114094'
+                        },
+                        surface: {
+                            bg: '#F4F7FA',
+                            card: '#FFFFFF',
+                            border: '#E4EBF3'
+                        },
+                        amberbrand: {
+                            400: '#FBBF24',
+                            500: '#F59E0B'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+            background-color: #F4F7FA;
+            color: #0E233F;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(95deg, rgba(8, 21, 40, 0.90) 0%, rgba(14, 35, 63, 0.72) 52%, rgba(14, 35, 63, 0.35) 100%);
+        }
+
+        .glass-weather {
+            background: rgba(11, 29, 54, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .map-banner-bg {
+            background: linear-gradient(135deg, #EEF3F8 0%, #DCE6F2 100%);
+        }
+
+        .soft-card {
+            box-shadow: 0 4px 20px -2px rgba(14, 35, 63, 0.05);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .soft-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px -4px rgba(14, 35, 63, 0.12);
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: translateY(16px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-modal {
+            animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-ocean-500 selection:text-white flex flex-col min-h-screen">
+
+    <!-- 1. ÜST NAVİGASYON ÇUBUĞU (HEADER) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-surface-border">
+        <div class="max-w-[1320px] mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-2 sm:gap-3">
+            
+            <!-- Sol: Yelkenli & Marina İkonlu ERDEK Şehir Rehberi Logosu -->
+            <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                <div class="w-10 h-10 rounded-xl bg-ocean-50 flex items-center justify-center border border-ocean-100 group-hover:bg-ocean-100 transition-colors">
+                    <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 5L18 24" stroke="#0E233F" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M18 6L28 21H18V6Z" fill="#1D64D8"/>
+                        <path d="M16 9L8 21H16V9Z" fill="#0E233F"/>
+                        <path d="M6 24H30L27 28.5H9L6 24Z" fill="#0E233F"/>
+                        <path d="M5 31C8 29.5 11 32.5 14 31C17 29.5 20 32.5 23 31C26 29.5 29 32 31 31" stroke="#1D64D8" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-display font-extrabold text-[21px] tracking-tight text-navy-800">ERDEK</span>
+                    <span class="text-[11px] font-semibold text-ocean-500 tracking-wide mt-0.5">Şehir Rehberi</span>
+                </div>
+            </a>
+
+            <!-- Orta: Masaüstü Navigasyon Bağlantıları -->
+            <nav class="hidden xl:flex items-center gap-5 text-[13.5px] font-medium text-slate-600">
+                <a href="#" class="text-ocean-500 font-semibold border-b-2 border-ocean-500 py-6">Ana Sayfa</a>
+                <a href="#kesfet" class="hover:text-navy-800 transition-colors py-6">Keşfet</a>
+                <a href="#isletme-rehberi" onclick="filterDirectoryTab('restoran')" class="hover:text-navy-800 transition-colors py-6">Yeme & İçme</a>
+                <a href="#isletme-rehberi" onclick="filterDirectoryTab('dukkan')" class="hover:text-navy-800 transition-colors py-6">Dükkanlar & Esnaf</a>
+                <a href="#isletme-rehberi" onclick="filterDirectoryTab('konaklama')" class="hover:text-navy-800 transition-colors py-6">Konaklama</a>
+                <a href="#ulasim-bolumu" class="hover:text-navy-800 transition-colors py-6">Ulaşım</a>
+                <a href="#pratik-bilgiler" class="hover:text-navy-800 transition-colors py-6">Pratik Bilgiler</a>
+                <a href="#iletisim" class="hover:text-navy-800 transition-colors py-6">İletişim</a>
+            </nav>
+
+            <!-- Sağ: Arama İkonu, Canlı Hava Durumu Rozeti & Mobil Menü -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <button onclick="focusHeroSearch()" aria-label="Arama Yap" class="w-9 h-9 rounded-full bg-surface-bg hover:bg-slate-200/70 text-navy-800 flex items-center justify-center transition-colors border border-surface-border">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Canlı Hava Durumu Rozeti -->
+                <button onclick="openModal('hava-durumu')" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-surface-bg hover:bg-ocean-50 border border-surface-border transition-colors text-left">
+                    <span id="navWeatherEmoji" class="text-base leading-none">⛅</span>
+                    <div class="leading-tight">
+                        <div id="navWeatherTemp" class="text-xs font-bold text-navy-800">--°C</div>
+                        <div id="navWeatherDesc" class="hidden sm:block text-[10px] text-slate-500 font-medium truncate max-w-[92px]">Yükleniyor</div>
+                    </div>
+                </button>
+
+                <!-- Reklam Ver Hızlı Butonu -->
+                <button onclick="openAdvertiseModal()" class="hidden sm:flex bg-navy-800 hover:bg-ocean-600 active:scale-95 transition-all text-white text-xs font-semibold px-3.5 py-2.5 rounded-full items-center gap-1.5 shadow-xs">
+                    <i data-lucide="megaphone" class="w-3.5 h-3.5 text-amberbrand-400"></i>
+                    <span>Reklam Ver</span>
+                </button>
+
+                <!-- Mobil Hamburger Menü -->
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Menüyü Aç" class="xl:hidden w-9 h-9 rounded-xl border border-surface-border flex items-center justify-center text-navy-800 hover:bg-surface-bg">
+                    <i id="mobileMenuIcon" data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobil Açılır Menü -->
+        <div id="mobileMenuPanel" class="hidden xl:hidden bg-white border-b border-surface-border px-4 pt-2 pb-4 shadow-lg">
+            <div class="flex flex-col space-y-1 text-sm font-medium text-navy-800">
+                <a href="#" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl bg-ocean-50 text-ocean-600 font-semibold">Ana Sayfa</a>
+                <a href="#kesfet" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-surface-bg">Keşfet</a>
+                <a href="#isletme-rehberi" onclick="filterDirectoryTab('restoran'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-surface-bg">Yeme & İçme</a>
+                <a href="#isletme-rehberi" onclick="filterDirectoryTab('dukkan'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-surface-bg">Dükkanlar & Esnaf</a>
+                <a href="#isletme-rehberi" onclick="filterDirectoryTab('konaklama'); toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-surface-bg">Konaklama</a>
+                <a href="#ulasim-bolumu" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-surface-bg">Ulaşım</a>
+                <a href="#pratik-bilgiler" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-surface-bg">Pratik Bilgiler</a>
+                <a href="#iletisim" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-surface-bg">İletişim</a>
+                <button onclick="openAdvertiseModal(); toggleMobileMenu()" class="text-left px-3 py-2.5 rounded-xl bg-navy-800 text-white font-semibold mt-1">İşletmeni Tanıt (Reklam Ver)</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. PANORAMİK HERO BÖLÜMÜ (GERÇEK SAHİL FOTOĞRAFI & CANLI HAVA DURUMU) -->
+    <section class="relative overflow-hidden bg-navy-900">
+        <!-- Panoramik Erdek Körfezi & Sahil Fotoğrafı -->
+        <div class="absolute inset-0 pointer-events-none">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85"
+                 alt="Erdek Sahil ve Körfez Manzarası"
+                 onerror="this.style.display='none'"
+                 class="w-full h-full object-cover object-center">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <!-- Hero İçerik Konteyneri -->
+        <div class="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                
+                <!-- Sol Kolon: Başlık, Canlı Arama Çubuğu & Hızlı Erişim Çipleri -->
+                <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 text-sky-200 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Erdek, Balıkesir • Güncel Şehir Rehberi</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-white tracking-tight leading-[1.1]">
+                        Erdek’i 
+                        <span class="relative inline-block">
+                            Keşfet
+                            <svg class="absolute -bottom-2.5 left-0 w-full h-3.5 text-amberbrand-400" viewBox="0 0 180 16" fill="none" preserveAspectRatio="none">
+                                <path d="M3 11.5C46 4.5 124 3.5 177 9.5" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </h1>
+
+                    <p class="text-white/90 text-base sm:text-lg font-normal mt-5 mb-7 max-w-md leading-relaxed">
+                        Marmara’nın incisi Erdek hakkında her şey bu rehberde!
+                    </p>
+
+                    <!-- Canlı Arama Kutusu -->
+                    <form onsubmit="handleHeroSearch(event)" class="bg-white rounded-2xl p-1.5 sm:p-2 shadow-xl flex items-center gap-2 max-w-xl border border-white/20">
+                        <div class="pl-3 text-slate-400 flex items-center">
+                            <i data-lucide="search" class="w-5 h-5"></i>
+                        </div>
+                        <input id="heroSearchInput" oninput="liveFilterDirectory(this.value)" type="text" placeholder="Ne aramıştınız? (restoran, dükkan, otel, eczane...)" class="w-full py-2.5 px-2 text-sm text-navy-800 placeholder:text-slate-400 focus:outline-none bg-transparent">
+                        <button type="submit" class="bg-navy-800 hover:bg-ocean-600 active:scale-95 transition-all text-white font-semibold text-sm px-6 py-2.5 rounded-xl shrink-0">
+                            Ara
+                        </button>
+                    </form>
+
+                    <!-- Hızlı Erişim Çipleri -->
+                    <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 mt-5">
+                        <a href="#isletme-rehberi" onclick="filterDirectoryTab('restoran')" class="bg-navy-900/70 hover:bg-navy-800 backdrop-blur-md text-white/95 border border-white/15 px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all">
+                            <i data-lucide="utensils" class="w-3.5 h-3.5 text-amber-300"></i>
+                            <span>Restoranlar</span>
+                        </a>
+                        <a href="#isletme-rehberi" onclick="filterDirectoryTab('dukkan')" class="bg-navy-900/70 hover:bg-navy-800 backdrop-blur-md text-white/95 border border-white/15 px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all">
+                            <i data-lucide="store" class="w-3.5 h-3.5 text-sky-300"></i>
+                            <span>Dükkanlar</span>
+                        </a>
+                        <a href="#isletme-rehberi" onclick="filterDirectoryTab('konaklama')" class="bg-navy-900/70 hover:bg-navy-800 backdrop-blur-md text-white/95 border border-white/15 px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all">
+                            <i data-lucide="bed-double" class="w-3.5 h-3.5 text-emerald-300"></i>
+                            <span>Oteller</span>
+                        </a>
+                        <button onclick="openModal('eczane')" class="bg-navy-900/70 hover:bg-navy-800 backdrop-blur-md text-white/95 border border-white/15 px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all">
+                        <i data-lucide="cross" class="w-3.5 h-3.5 text-red-400"></i>
+                        <span>Eczaneler</span>
+                    </button>
+                        <button onclick="openModal('taksi')" class="bg-navy-900/70 hover:bg-navy-800 backdrop-blur-md text-white/95 border border-white/15 px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all">
+                            <i data-lucide="car-taxi-front" class="w-3.5 h-3.5 text-yellow-300"></i>
+                            <span>Nöbetçi Taksi</span>
+                        </button>
+                        <button onclick="openModal('ulasim')" class="bg-navy-900/70 hover:bg-navy-800 backdrop-blur-md text-white/95 border border-white/15 px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 transition-all">
+                            <i data-lucide="ship" class="w-3.5 h-3.5 text-sky-300"></i>
+                            <span>Ulaşım</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sağ Kolon: Canlı Open-Meteo Erdek Hava Durumu Kartı -->
+                <div class="glass-weather rounded-2xl p-5 sm:p-6 text-white w-full lg:w-[305px] shrink-0 shadow-2xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-[10px] font-bold tracking-[0.16em] text-sky-200/85 uppercase">
+                            ERDEK CANLI HAVA DURUMU
+                        </span>
+                        <span id="weatherLiveBadge" class="text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full">
+                            Canlı
+                        </span>
+                    </div>
+
+                    <div class="flex items-center justify-between mb-1">
+                        <span id="heroWeatherTemp" class="font-display font-extrabold text-4xl tracking-tight">--°C</span>
+                        <span id="heroWeatherEmoji" class="text-4xl leading-none">⛅</span>
+                    </div>
+                    <div id="heroWeatherDesc" class="text-xs font-medium text-white/90 mb-5">Güncelleniyor...</div>
+
+                    <!-- Nem, Rüzgar, Hissedilen -->
+                    <div class="grid grid-cols-3 gap-2 py-3.5 border-y border-white/15 text-xs">
+                        <div>
+                            <div class="text-white/60 text-[11px] mb-0.5">Nem</div>
+                            <div id="heroWeatherHumidity" class="font-bold text-white">--%</div>
+                        </div>
+                        <div>
+                            <div class="text-white/60 text-[11px] mb-0.5">Rüzgar</div>
+                            <div id="heroWeatherWind" class="font-bold text-white">-- km/s</div>
+                        </div>
+                        <div>
+                            <div class="text-white/60 text-[11px] mb-0.5">En Yüksek</div>
+                            <div id="heroWeatherMax" class="font-bold text-sky-300">--°C</div>
+                        </div>
+                    </div>
+
+                    <!-- 5 Günlük Tahmin Butonu -->
+                    <button onclick="openModal('hava-durumu')" class="mt-4 w-full flex items-center justify-between text-xs font-semibold text-white/90 hover:text-amberbrand-400 transition-colors group">
+                        <span>5 Günlük Hava Tahmini</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ANA İÇERİK KONTEYNERİ -->
+    <main class="max-w-[1320px] mx-auto px-4 sm:px-6 py-9 space-y-11 flex-1 w-full">
+
+        <!-- 3. SPONSORLU FİRMA REKLAM VİTRİNİ (ÜCRETLİ DÖNEN SLIDER) -->
+        <section id="sponsorlu-vitrin" class="space-y-4">
+            <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-ocean-700 rounded-3xl p-5 sm:p-8 text-white shadow-xl border border-navy-700/60 relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-ocean-500/20 blur-2xl pointer-events-none"></div>
+                <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-amberbrand-400/10 blur-2xl pointer-events-none"></div>
+
+                <!-- Üst Başlık & Slider Kontrolleri -->
+                <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 mb-5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="bg-amberbrand-400 text-navy-950 text-[10.5px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+                            SPONSORLU VİTRİN
+                        </span>
+                        <h2 class="font-display font-bold text-lg sm:text-xl text-white">Öne Çıkan Erdek İşletmeleri</h2>
+                    </div>
+
+                    <!-- Slider Kontrol Butonları -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="prevAdSlide()" aria-label="Önceki Firma" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition-colors">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <span id="adSlideCounter" class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-navy-950/60 border border-white/10 min-w-[58px] text-center">
+                            1 / 3
+                        </span>
+                        <button onclick="nextAdSlide()" aria-label="Sonraki Firma" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition-colors">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                        <button id="adTogglePlayBtn" onclick="toggleAdAutoplay()" class="px-3.5 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                            <i id="adPlayIcon" data-lucide="pause" class="w-3.5 h-3.5 text-amberbrand-400"></i>
+                            <span id="adPlayText">Durdur</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dinamik Slayt Alanı -->
+                <div id="adSliderContainer" class="relative z-10"></div>
+            </div>
+
+            <!-- İşletme Sahiplerine Özel 'Burada Reklam Ver' Banner'ı -->
+            <div class="bg-white rounded-2xl p-4 sm:px-6 sm:py-4 border border-surface-border shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200/70 text-amberbrand-500 flex items-center justify-center shrink-0">
+                        <i data-lucide="megaphone" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-sm sm:text-base text-navy-800">Markanızı Erdek Şehir Rehberi’nde tanıtın!</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Restoran, dükkan veya otelinizi ana sayfa sponsorlu vitrininde öne çıkarın, yeni müşterilerle buluşun.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                    <button onclick="openAdvertiseModal()" class="w-full sm:w-auto bg-ocean-500 hover:bg-ocean-600 active:scale-95 transition-all text-white font-semibold text-xs px-5 py-2.5 rounded-xl flex items-center justify-center gap-1.5 shrink-0 shadow-xs">
+                        <span>Burada Reklam Ver</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 'ERDEK'İ KEŞFET' 4'LÜ KATEGORİ KARTLARI (GERÇEK FOTOĞRAFLI) -->
+        <section id="kesfet">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-navy-800 tracking-tight">Erdek’i Keşfet</h2>
+                <a href="#isletme-rehberi" onclick="filterDirectoryTab('all')" class="text-xs sm:text-sm font-semibold text-ocean-500 hover:text-ocean-700 flex items-center gap-1 transition-colors">
+                    <span>Tüm İşletmeleri Gör</span>
+                    <span>→</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                
+                <!-- 1. Yeme & İçme -->
+                <a href="#isletme-rehberi" onclick="filterDirectoryTab('restoran')" class="soft-card bg-white rounded-2xl overflow-hidden border border-surface-border text-left flex flex-col group">
+                    <div class="h-36 relative overflow-hidden bg-orange-100">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80"
+                             alt="Erdek Yeme ve İçme Restoranları"
+                             onerror="this.style.display='none'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/40 to-transparent"></div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 relative flex-1 flex flex-col">
+                        <div class="w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center -mt-5 mb-3 shadow-md border-2 border-white relative z-10">
+                            <i data-lucide="utensils" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-navy-800 group-hover:text-ocean-500 transition-colors">Yeme & İçme</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Balık restoranları, sahil kafeleri ve lezzet durakları</p>
+                    </div>
+                </a>
+
+                <!-- 2. Dükkanlar & Esnaf -->
+                <a href="#isletme-rehberi" onclick="filterDirectoryTab('dukkan')" class="soft-card bg-white rounded-2xl overflow-hidden border border-surface-border text-left flex flex-col group">
+                    <div class="h-36 relative overflow-hidden bg-indigo-100">
+                        <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=700&q=80"
+                             alt="Erdek Dükkanlar ve Yöresel Zeytinyağı"
+                             onerror="this.style.display='none'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/40 to-transparent"></div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 relative flex-1 flex flex-col">
+                        <div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center -mt-5 mb-3 shadow-md border-2 border-white relative z-10">
+                            <i data-lucide="store" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-navy-800 group-hover:text-ocean-500 transition-colors">Dükkanlar & Esnaf</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Zeytinyağı & şarküteri, yerel mağazalar ve hizmetler</p>
+                    </div>
+                </a>
+
+                <!-- 3. Konaklama -->
+                <a href="#isletme-rehberi" onclick="filterDirectoryTab('konaklama')" class="soft-card bg-white rounded-2xl overflow-hidden border border-surface-border text-left flex flex-col group">
+                    <div class="h-36 relative overflow-hidden bg-emerald-100">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80"
+                             alt="Erdek Otelleri ve Konaklama Seçenekleri"
+                             onerror="this.style.display='none'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/40 to-transparent"></div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 relative flex-1 flex flex-col">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center -mt-5 mb-3 shadow-md border-2 border-white relative z-10">
+                            <i data-lucide="bed-double" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-navy-800 group-hover:text-ocean-500 transition-colors">Konaklama</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Sahil otelleri, butik pansiyonlar ve aile apartları</p>
+                    </div>
+                </a>
+
+                <!-- 4. Ulaşım & Seferler -->
+                <button onclick="openModal('ulasim')" class="soft-card bg-white rounded-2xl overflow-hidden border border-surface-border text-left flex flex-col group">
+                    <div class="h-36 relative overflow-hidden bg-sky-100">
+                        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=700&q=80"
+                             alt="Erdek Feribot ve Deniz Ulaşımı"
+                             onerror="this.style.display='none'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/40 to-transparent"></div>
+                    </div>
+                    <div class="px-5 pb-5 pt-0 relative flex-1 flex flex-col">
+                        <div class="w-10 h-10 rounded-full bg-amberbrand-500 text-white flex items-center justify-center -mt-5 mb-3 shadow-md border-2 border-white relative z-10">
+                            <i data-lucide="ship" class="w-4 h-4"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-navy-800 group-hover:text-ocean-500 transition-colors">Ulaşım</h3>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Feribot seferleri, dolmuş ve şehir içi ulaşım</p>
+                    </div>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- 5. FİLTRELENEBİLİR & FOTOĞRAFLI İŞLETME REHBERİ -->
+        <section id="isletme-rehberi" class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display font-bold text-xl sm:text-2xl text-navy-800 tracking-tight">İşletmeler & Mekanlar</h2>
+                    <p class="text-xs text-slate-500 mt-1">Erdek’teki restoranlar, yerel esnaf dükkanları ve konaklama seçenekleri</p>
+                </div>
+
+                <!-- Filtre Sekmeleri ve Admin Ekle Butonu -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="bg-white p-1 rounded-xl border border-surface-border inline-flex flex-wrap items-center gap-1">
+                        <button id="tab-all" onclick="filterDirectoryTab('all')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-navy-800 text-white transition-all">
+                            Tümü
+                        </button>
+                        <button id="tab-restoran" onclick="filterDirectoryTab('restoran')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy-800 transition-all">
+                            Yeme & İçme
+                <!-- Filtre Sekmeleri -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="bg-white p-1 rounded-xl border border-surface-border inline-flex flex-wrap items-center gap-1">
+                        <button id="tab-all" onclick="filterDirectoryTab('all')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-navy-800 text-white transition-all">
+                            Tümü
+                        </button>
+                        <button id="tab-restoran" onclick="filterDirectoryTab('restoran')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy-800 transition-all">
+                            Yeme & İçme
+                        </button>
+                        <button id="tab-dukkan" onclick="filterDirectoryTab('dukkan')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy-800 transition-all">
+                            Dükkanlar & Esnaf
+                        </button>
+                        <button id="tab-konaklama" onclick="filterDirectoryTab('konaklama')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy-800 transition-all">
+                            Konaklama
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dinamik Fotoğraflı İşletme Kartları -->
+            <div id="businessDirectoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </section>
+
+        <!-- 6. PRATİK BİLGİLER (NÖBETÇİ ECZANE & TAKSİ ÖNE ÇIKAN KARTLARI) -->
+        <section id="pratik-bilgiler" class="space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="font-display font-bold text-xl sm:text-2xl text-navy-800 tracking-tight">Pratik Bilgiler</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Güncel nöbetçi eczane, 7/24 taksi durakları, hastane ve ATM noktaları</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <!-- 1. Bugün Nöbetçi Eczane Kartı -->
+                <div onclick="openModal('eczane')" class="soft-card cursor-pointer bg-white rounded-2xl p-5 border-2 border-emerald-500/35 hover:border-emerald-500 flex flex-col justify-between relative overflow-hidden">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                                <i data-lucide="plus-square" class="w-5 h-5"></i>
+                            </div>
+                            <span class="bg-emerald-100 text-emerald-700 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                                Bugün Nöbetçi
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-navy-800">Nöbetçi Eczaneler</h3>
+                        <div id="onDutyPharmacyPreview" class="mt-2 space-y-1"></div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-ocean-500">
+                        <span>Tüm Eczaneleri Gör</span>
+                        <span>→</span>
+                    </div>
+                </div>
+
+                <!-- 2. Nöbetçi Taksi Kartı -->
+                <div onclick="openModal('taksi')" class="soft-card cursor-pointer bg-white rounded-2xl p-5 border border-surface-border hover:border-amberbrand-400 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amberbrand-500 flex items-center justify-center">
+                                <i data-lucide="car-taxi-front" class="w-5 h-5"></i>
+                            </div>
+                            <span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                                7/24 Hizmet
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-navy-800">Nöbetçi Taksi</h3>
+                        <div id="taxiPreviewCard" class="mt-2 space-y-1"></div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-ocean-500">
+                        <span>Durakları & Numaraları Gör</span>
+                        <span>→</span>
+                    </div>
+                </div>
+
+                <!-- 3. Hastaneler -->
+                <div onclick="openModal('hastane')" class="soft-card cursor-pointer bg-white rounded-2xl p-5 border border-surface-border hover:border-ocean-500 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-ocean-50 text-ocean-500 flex items-center justify-center">
+                                <i data-lucide="building-2" class="w-5 h-5"></i>
+                            </div>
+                            <span class="bg-ocean-50 text-ocean-600 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                                Acil: 112
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-navy-800">Hastaneler</h3>
+                        <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                            Erdek Neyyire Sıtkı Devlet Hastanesi acil servis ve poliklinik iletişim bilgileri.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-ocean-500">
+                        <span>İletişim Bilgileri</span>
+                        <span>→</span>
+                    </div>
+                </div>
+
+                <!-- 4. ATM Noktaları -->
+                <div onclick="openModal('atm')" class="soft-card cursor-pointer bg-white rounded-2xl p-5 border border-surface-border hover:border-emerald-500 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                                <i data-lucide="landmark" class="w-5 h-5"></i>
+                            </div>
+                            <span class="bg-slate-100 text-slate-600 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                                Merkez
+                            </span>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-navy-800">ATM Noktaları</h3>
+                        <p class="text-xs text-slate-500 mt-2 leading-relaxed">
+                            Cumhuriyet Meydanı, İskele ve Hükümet Caddesi banka şubeleri ve ortak ATM konumları.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-ocean-500">
+                        <span>Noktaları Göster</span>
+                        <span>→</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 7. ALT BİLGİ BANNER'LARI: ERDEK'E NASIL GİDİLİR? & ERDEK'TEN HABERLER -->
+        <section id="ulasim-bolumu" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- SOL KOLON (6/12): Erdek'e Nasıl Gidilir? -->
+            <div class="lg:col-span-6 map-banner-bg rounded-2xl p-6 sm:p-8 border border-surface-border relative overflow-hidden flex flex-col justify-between min-h-[210px]">
+                <svg class="absolute right-0 top-0 h-full w-64 sm:w-80 pointer-events-none opacity-85" viewBox="0 0 320 180" fill="none">
+                    <path d="M20,180 L110,95 L230,115 L320,30" stroke="#FFFFFF" stroke-width="6"/>
+                    <path d="M80,0 L145,180" stroke="#FFFFFF" stroke-width="4"/>
+                    <path d="M160,0 L215,90 L320,145" stroke="#93C5FD" stroke-width="5"/>
+                    <path d="M180,15 Q240,10 295,45 Q315,75 270,85 Q215,75 180,15 Z" fill="#BFDBFE" opacity="0.65"/>
+                    <g transform="translate(225, 42)">
+                        <ellipse cx="18" cy="54" rx="12" ry="4" fill="#0E233F" opacity="0.2"/>
+                        <path d="M18 0C8.06 0 0 8.06 0 18C0 31.5 18 52 18 52C18 52 36 31.5 36 18C36 8.06 27.94 0 18 0Z" fill="#EF4444"/>
+                        <circle cx="18" cy="18" r="6.5" fill="#FFFFFF"/>
+                    </g>
+                </svg>
+
+                <div class="relative z-10 max-w-sm space-y-1.5">
+                    <span class="inline-block bg-white/80 text-ocean-600 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                        ULAŞIM REHBERİ
+                    </span>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-navy-800">Erdek’e Nasıl Gidilir?</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Bandırma İDO bağlantısı, Erdek-Bandırma dolmuşları ve Avşa/Marmara Adası feribot seferleri.
+                    </p>
+                </div>
+
+                <div class="relative z-10 mt-6">
+                    <button onclick="openModal('ulasim')" class="bg-navy-800 hover:bg-ocean-600 text-white font-semibold text-xs px-5 py-2.5 rounded-xl shadow-xs inline-flex items-center gap-1.5 transition-all">
+                        <span>Detaylı Bilgi</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- SAĞ KOLON (6/12): Erdek'ten Haberler Bülteni -->
+            <div class="lg:col-span-6 bg-white rounded-2xl border border-surface-border shadow-xs overflow-hidden flex flex-col sm:flex-row">
+                <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl text-navy-800">Erdek’ten Haberler</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+                            Yeni açılan işletmeler, sefer güncellemeleri ve duyurulardan haberdar olmak için abone olun.
+                        </p>
+                    </div>
+
+                    <form onsubmit="handleNewsletter(event)" class="mt-5 flex items-center gap-2">
+                        <input id="newsletterEmail" type="email" required placeholder="E-posta adresiniz" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-bg border border-surface-border text-xs text-navy-800 placeholder:text-slate-400 focus:outline-none focus:border-ocean-500">
+                        <button type="submit" class="bg-navy-800 hover:bg-ocean-600 text-white font-semibold text-xs px-4 py-2.5 rounded-xl shrink-0 transition-colors">
+                            Abone Ol
+                        </button>
+                    </form>
+                </div>
+
+                <div class="sm:w-44 h-40 sm:h-auto shrink-0 relative overflow-hidden bg-navy-800">
+                    <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=500&q=80"
+                         alt="Erdek Sahil Manzarası"
+                         onerror="this.style.display='none'"
+                         class="w-full h-full object-cover">
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- 8. KOYU LACİVERT FOOTER (#0B1D36) -->
+    <footer id="iletisim" class="bg-navy-900 text-white mt-8 pt-12 pb-10 border-t border-white/10">
+        <div class="max-w-[1320px] mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-white/10">
+                
+                <!-- Kolon 1: Marka & Sosyal Medya -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
+                            <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none">
+                                <path d="M18 5L18 24" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M18 6L28 21H18V6Z" fill="#38BDF8"/>
+                                <path d="M16 9L8 21H16V9Z" fill="#FFFFFF"/>
+                                <path d="M6 24H30L27 28.5H9L6 24Z" fill="#FFFFFF"/>
+                            </svg>
+                        </div>
+                        <div class="flex flex-col leading-none">
+                            <span class="font-display font-extrabold text-xl tracking-tight text-white">ERDEK</span>
+                            <span class="text-[10px] font-semibold text-sky-300 tracking-wide mt-0.5">Şehir Rehberi</span>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-slate-300/85 leading-relaxed max-w-xs">
+                        Erdek işletmeleri, lezzet durakları, konaklama seçenekleri, nöbetçi eczane ve taksi bilgileri tek platformda.
+                    </p>
+
+                    <div class="flex items-center gap-2.5 pt-1">
+                        <a href="#iletisim" onclick="showToast('Erdek Şehir Rehberi Facebook sayfası')" aria-label="Facebook" class="w-8 h-8 rounded-full bg-white/10 hover:bg-ocean-500 flex items-center justify-center transition-colors">
+                            <i data-lucide="facebook" class="w-3.5 h-3.5"></i>
+                        </a>
+                        <a href="#iletisim" onclick="showToast('Instagram: @erdeksehirrehberi')" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white/10 hover:bg-ocean-500 flex items-center justify-center transition-colors">
+                            <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                        </a>
+                        <a href="#iletisim" onclick="showToast('X (Twitter): @erdekrehberi')" aria-label="X" class="w-8 h-8 rounded-full bg-white/10 hover:bg-ocean-500 flex items-center justify-center transition-colors">
+                            <i data-lucide="twitter" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolon 3: Rehber & İşletme -->
+                <div>
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">Rehber & İşletme</h4>
+                    <ul class="space-y-2.5 text-xs text-slate-300/85">
+                        <li><button onclick="openModal('eczane')" class="hover:text-white transition-colors">Nöbetçi Eczaneler</button></li>
+                        <li><button onclick="openModal('taksi')" class="hover:text-white transition-colors">Nöbetçi Taksi</button></li>
+                        <li><button onclick="openModal('hastane')" class="hover:text-white transition-colors">Hastaneler</button></li>
+                        <li><button onclick="openAdvertiseModal()" class="hover:text-amberbrand-400 text-amberbrand-400/90 font-semibold transition-colors">Reklam Ver</button></li>
+                    </ul>
+                </div>
+
+                <!-- Kolon 3: Rehber & Yönetim -->
+                <div>
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">Rehber & İşletme</h4>
+                    <ul class="space-y-2.5 text-xs text-slate-300/85">
+                        <li><button onclick="openModal('eczane')" class="hover:text-white transition-colors">Nöbetçi Eczaneler</button></li>
+                        <li><button onclick="openModal('taksi')" class="hover:text-white transition-colors">Nöbetçi Taksi</button></li>
+                        <li><button onclick="openAdvertiseModal()" class="hover:text-amberbrand-400 text-amberbrand-400/90 font-semibold transition-colors">Reklam Ver</button></li>
+                        <li><button onclick="openAdminPanel()" class="hover:text-white transition-colors">Admin Paneli</button></li>
+                    </ul>
+                </div>
+
+                <!-- Kolon 4: İletişim -->
+                <div>
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-white mb-4">İletişim</h4>
+                    <ul class="space-y-2 text-xs text-slate-300/85">
+                        <li class="flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-sky-400"></i> info@erdekrehberi.com</li>
+                        <li class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-sky-400"></i> +90 266 855 10 10</li>
+                        <li class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-400"></i> Erdek, Balıkesir</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 gap-2">
+                <span>© 2026 Erdek Şehir Rehberi. Tüm hakları saklıdır.</span>
+                <span>Erdek • Balıkesir</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ETKİLEŞİMLİ DETAY & PRATİK BİLGİ MODALI -->
+    <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeModal()" class="fixed inset-0 bg-navy-950/70 backdrop-blur-xs"></div>
+        <div class="animate-modal relative z-10 w-full max-w-xl bg-white rounded-3xl shadow-2xl border border-surface-border overflow-hidden max-h-[86vh] flex flex-col">
+            <div class="px-6 py-4 bg-surface-bg border-b border-surface-border flex items-center justify-between shrink-0">
+                <div>
+                    <span id="modalTag" class="text-[10px] font-bold uppercase tracking-widest text-ocean-500">ERDEK REHBERİ</span>
+                    <h3 id="modalTitle" class="font-display font-bold text-lg sm:text-xl text-navy-800">Başlık</h3>
+                </div>
+                <button onclick="closeModal()" aria-label="Kapat" class="w-9 h-9 rounded-full bg-white hover:bg-slate-100 border border-surface-border text-navy-800 flex items-center justify-center transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="modalContent" class="p-6 overflow-y-auto space-y-4 text-sm text-navy-800"></div>
+        </div>
+    </div>
+
+    <!-- BİLDİRİM TOAST MESAJI -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden bg-navy-800 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl border border-white/15 items-center gap-2.5 max-w-[90vw]">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-amberbrand-400 shrink-0"></i>
+        <span id="toastText">İşlem başarılı</span>
+    </div>
+
+    <!-- OPSİYONEL HARİCİ VERİ DOSYASI (data.js -> window.ERDEK_SITE_DATA) -->
+    <script src="./data.js" onerror="window.__ERDEK_DATA_JS_MISSING__ = true;"></script>
+
+    <!-- UYGULAMA JAVASCRIPT KODLARI -->
+    <script id="appLogicScript">
+        lucide.createIcons();
+
+        // ==========================================
+        // 1. CANLI ERDEK HAVA DURUMU (OPEN-METEO API)
+        // ==========================================
+        let liveWeatherState = {
+            temp: 22,
+            humidity: 64,
+            wind: 14,
+            code: 2,
+            desc: "Parçalı Bulutlu",
+            emoji: "⛅",
+            isLive: false,
+            daily: [
+                { day: "Bugün", desc: "Parçalı Bulutlu", emoji: "⛅", max: 22, min: 14 },
+                { day: "Yarın", desc: "Açık / Güneşli", emoji: "☀️", max: 24, min: 15 },
+                { day: "3. Gün", desc: "Az Bulutlu", emoji: "🌤️", max: 23, min: 14 },
+                { day: "4. Gün", desc: "Parçalı Bulutlu", emoji: "⛅", max: 21, min: 13 },
+                { day: "5. Gün", desc: "Hafif Yağmurlu", emoji: "🌦️", max: 19, min: 12 }
+            ]
+        };
+
+        function mapWmoWeather(code) {
+            if (code === 0) return { desc: "Açık / Güneşli", emoji: "☀️" };
+            if (code === 1) return { desc: "Az Bulutlu", emoji: "🌤️" };
+            if (code === 2) return { desc: "Parçalı Bulutlu", emoji: "⛅" };
+            if (code === 3) return { desc: "Çok Bulutlu", emoji: "☁️" };
+            if (code === 45 || code === 48) return { desc: "Sisli", emoji: "🌫️" };
+            if ([51, 53, 55, 61, 80].includes(code)) return { desc: "Hafif Yağmurlu", emoji: "🌦️" };
+            if ([63, 65, 81, 82].includes(code)) return { desc: "Yağmurlu", emoji: "🌧️" };
+            if ([71, 73, 75, 77, 85, 86].includes(code)) return { desc: "Kar Yağışlı", emoji: "❄️" };
+            if ([95, 96, 99].includes(code)) return { desc: "Gök Gürültülü", emoji: "⛈️" };
+            return { desc: "Parçalı Bulutlu", emoji: "⛅" };
+        }
+
+        function formatTurkishDayName(isoDateStr, index) {
+            if (index === 0) return "Bugün";
+            if (index === 1) return "Yarın";
+            const days = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
+            const d = new Date(isoDateStr + "T12:00:00");
+            return days[d.getDay()] || isoDateStr;
+        }
+
+        function updateWeatherDOM() {
+            const navTemp = document.getElementById('navWeatherTemp');
+            const navDesc = document.getElementById('navWeatherDesc');
+            const navEmoji = document.getElementById('navWeatherEmoji');
+
+            const heroTemp = document.getElementById('heroWeatherTemp');
+            const heroDesc = document.getElementById('heroWeatherDesc');
+            const heroEmoji = document.getElementById('heroWeatherEmoji');
+            const heroHum = document.getElementById('heroWeatherHumidity');
+            const heroWind = document.getElementById('heroWeatherWind');
+            const heroMax = document.getElementById('heroWeatherMax');
+            const liveBadge = document.getElementById('weatherLiveBadge');
+
+            if (navTemp) navTemp.textContent = `${liveWeatherState.temp}°C`;
+            if (navDesc) navDesc.textContent = liveWeatherState.desc;
+            if (navEmoji) navEmoji.textContent = liveWeatherState.emoji;
+
+            if (heroTemp) heroTemp.textContent = `${liveWeatherState.temp}°C`;
+            if (heroDesc) heroDesc.textContent = liveWeatherState.desc;
+            if (heroEmoji) heroEmoji.textContent = liveWeatherState.emoji;
+            if (heroHum) heroHum.textContent = `%${liveWeatherState.humidity}`;
+            if (heroWind) heroWind.textContent = `${liveWeatherState.wind} km/s`;
+            if (heroMax && liveWeatherState.daily[0]) {
+                heroMax.textContent = `${liveWeatherState.daily[0].max}°C`;
+            }
+            if (liveBadge) {
+                liveBadge.textContent = liveWeatherState.isLive ? "Canlı • Erdek" : "Erdek";
+            }
+        }
+
+        async function fetchErdekLiveWeather() {
+            updateWeatherDOM();
+            try {
+                const url = "https://api.open-meteo.com/v1/forecast?latitude=40.3983&longitude=27.7931&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FIstanbul";
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("Weather fetch error");
+                const data = await res.json();
+
+                if (data.current) {
+                    const mapped = mapWmoWeather(data.current.weather_code);
+                    liveWeatherState.temp = Math.round(data.current.temperature_2m);
+                    liveWeatherState.humidity = Math.round(data.current.relative_humidity_2m);
+                    liveWeatherState.wind = Math.round(data.current.wind_speed_10m);
+                    liveWeatherState.code = data.current.weather_code;
+                    liveWeatherState.desc = mapped.desc;
+                    liveWeatherState.emoji = mapped.emoji;
+                    liveWeatherState.isLive = true;
+                }
+
+                if (data.daily && Array.isArray(data.daily.time)) {
+                    liveWeatherState.daily = data.daily.time.slice(0, 5).map((dateStr, idx) => {
+                        const dMap = mapWmoWeather(data.daily.weather_code[idx]);
+                        return {
+                            day: formatTurkishDayName(dateStr, idx),
+                            desc: dMap.desc,
+                            emoji: dMap.emoji,
+                            max: Math.round(data.daily.temperature_2m_max[idx]),
+                            min: Math.round(data.daily.temperature_2m_min[idx])
+                        };
+                    });
+                }
+                updateWeatherDOM();
+            } catch (err) {
+                // Çevrimdışı durumda varsayılan değerler korunur
+                updateWeatherDOM();
+            }
+        }
+
+        // ==========================================
+        // 2. VARSAYILAN FOTOĞRAFLI VERİLER & STORAGE
+        // ==========================================
+        const CATEGORY_FALLBACK_IMAGES = {
+            restoran: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80",
+            dukkan: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=700&q=80",
+            konaklama: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80"
+        };
+
+        const DEFAULT_BUSINESSES = [
+            {
+                id: "b1",
+                type: "restoran",
+                name: "Sahil Balık & Meze Restoranı",
+                tag: "Balık Restoranı",
+                desc: "Erdek Körfezi'nin günlük taze balıkları, karides güveç ve özel Ege mezeleriyle sahilde akşam yemeği keyfi.",
+                loc: "Yalı Mahallesi Sahil Yolu No:22",
+                phone: "0266 835 18 40",
+                rating: "4.9",
+                image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "b2",
+                type: "konaklama",
+                name: "Kapıdağ Butik Otel",
+                tag: "Butik Otel",
+                desc: "Denize sıfır konumu, ferah balkonlu odaları ve zengin serpme kahvaltı hizmetiyle dört mevsim konforlu konaklama.",
+                loc: "Alaettin Mahallesi Sahil Bandı No:34",
+                phone: "0266 835 33 12",
+                rating: "4.9",
+                image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "b3",
+                type: "dukkan",
+                name: "Kapıdağ Zeytinyağı & Doğal Ürünler",
+                tag: "Zeytinyağı & Şarküteri",
+                desc: "Erdek'in meşhur siyah sele zeytini, erken hasat soğuk sıkım zeytinyağı, ev yapımı reçeller ve yöresel lezzetler.",
+                loc: "Cumhuriyet Meydanı No:9",
+                phone: "0266 835 24 10",
+                rating: "4.8",
+                image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "b4",
+                type: "restoran",
+                name: "Çuğra Kahvaltı & Sahil Kafe",
+                tag: "Serpme Kahvaltı & Kafe",
+                desc: "Zeytin ağaçları gölgesinde organik köy kahvaltısı, ev yapımı gözleme ve taze demlenmiş çay keyfi.",
+                loc: "Çuğra Sahil Yolu No:18",
+                phone: "0266 835 29 55",
+                rating: "4.8",
+                image: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "b5",
+                type: "konaklama",
+                name: "Çuğra Sahil Apart & Pansiyon",
+                tag: "Aile Apartı",
+                desc: "Tam donanımlı mutfaklı 1+1 ve 2+1 daireleri, bahçe oturma alanı ve denize 50 metre mesafesiyle aileler için ideal.",
+                loc: "Çuğra Mevkii Deniz Sokak No:11",
+                phone: "0266 835 47 80",
+                rating: "4.7",
+                image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "b6",
+                type: "dukkan",
+                name: "Erdek Merkez Fırın & Pastane",
+                tag: "Unlu Mamuller & Tatlı",
+                desc: "Sıcak köy ekmeği, bademli kurabiye, taze poğaça ve günlük sütlü tatlı çeşitleriyle sabahın ilk ışıklarından itibaren hizmetinizde.",
+                loc: "Hükümet Cad. Cumhuriyet Meydanı Yanı No:4",
+                phone: "0266 835 41 90",
+                rating: "4.8",
+                image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "b7",
+                type: "restoran",
+                name: "Zeytinli Ada Izgara & Köfte",
+                tag: "Izgara & Kebap",
+                desc: "Özel baharatlı Erdek köftesi, kuzu pirzola ve odun ateşinde hazırlanan geleneksel lezzetler.",
+                loc: "Yalı Mah. Meydan Karşısı No:7",
+                phone: "0266 835 61 20",
+                rating: "4.7",
+                image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: "b8",
+                type: "konaklama",
+                name: "Erdek Körfez Resort Otel",
+                tag: "Tatil Oteli",
+                desc: "Yüzme havuzu, özel plaj alanı, deniz manzaralı teras restoranı ve geniş bahçesiyle unutulmaz bir tatil deneyimi.",
+                loc: "Erdek Sahil Bandı No:52",
+                phone: "0266 835 72 00",
+                rating: "4.8",
+                image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=700&q=80"
+            }
+        ];
+
+        const DEFAULT_SPONSORED_ADS = [
+            {
+                id: "ad1",
+                name: "Erdek Balıkçısı & Meyhane",
+                category: "Restoran",
+                badge: "SPONSORLU",
+                slogan: "Denize sıfır masalarda gün batımı eşliğinde taze Marmara balıkları ve özel mezeler! Rezervasyonlarda %10 indirim fırsatı.",
+                loc: "Sahil Yolu İskele Yanı No:6, Erdek",
+                phone: "0266 835 50 50",
+                image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80",
+                accent: "from-sky-400 to-ocean-500"
+            },
+            {
+                id: "ad2",
+                name: "Kapıdağ Zeytinyağı & Şarküteri",
+                category: "Dükkan & Yöresel",
+                badge: "SPONSORLU",
+                slogan: "Kapıdağ Yarımadası'nın asırlık zeytin ağaçlarından soğuk sıkım sızma zeytinyağı, sele zeytin ve doğal köy ürünleri.",
+                loc: "Cumhuriyet Meydanı No:14, Erdek",
+                phone: "0266 835 60 60",
+                image: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=400&q=80",
+                accent: "from-amberbrand-400 to-orange-500"
+            },
+            {
+                id: "ad3",
+                name: "Kapıdağ Butik Otel",
+                category: "Konaklama",
+                badge: "SPONSORLU",
+                slogan: "Erdek merkezde deniz manzaralı modern odalar, açık büfe kahvaltı ve erken rezervasyona özel avantajlı fiyatlar!",
+                loc: "Alaettin Mahallesi Sahil Bandı No:28, Erdek",
+                phone: "0266 835 70 70",
+                image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80",
+                accent: "from-emerald-400 to-teal-600"
+            }
+        ];
+
+        const DEFAULT_TAXIS = [
+            {
+                id: "t1",
+                name: "İskele Merkez Taksi Durağı",
+                phone: "0266 835 10 00",
+                loc: "Cumhuriyet Meydanı İskele Yanı (7/24)"
+            },
+            {
+                id: "t2",
+                name: "Sahil Taksi Durağı",
+                phone: "0266 835 30 30",
+                loc: "Sahil Yolu Çay Bahçeleri Karşısı (7/24)"
+            },
+            {
+                id: "t3",
+                name: "Otogar & Hastane Taksi",
+                phone: "0266 835 45 45",
+                loc: "Erdek Şehirlerarası Otogar Girişi"
+            }
+        ];
+
+        const DEFAULT_PHARMACIES = [
+            {
+                id: "p1",
+                name: "Sahil Eczanesi",
+                phone: "0266 835 11 22",
+                address: "Yalı Mah. Hükümet Cad. No:14 (İskele Karşısı)",
+                isOnDuty: true
+            },
+            {
+                id: "p2",
+                name: "Kapıdağ Eczanesi",
+                phone: "0266 835 44 55",
+                address: "Alaettin Mah. Pazar Meydanı No:8",
+                isOnDuty: false
+            },
+        let businesses = [];
+        let sponsoredAds = [];
+        let taxis = [];
+        let pharmacies = [];
+        let currentDirectoryFilter = 'all';
+        let currentSearchQuery = '';
+
+        function initSiteData() {
+            const STORAGE_KEY = 'erdek_rehber_data_v2';
+            let savedData = null;
+
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) savedData = JSON.parse(raw);
+            } catch (e) {
+                savedData = null;
+            }
+
+            const externalData = (typeof window.ERDEK_SITE_DATA === 'object' && window.ERDEK_SITE_DATA !== null)
+                ? window.ERDEK_SITE_DATA
+                : null;
+
+            // Öncelik: Harici data.js (yayındaki güncel veri) -> localStorage -> Varsayılan veriler
+            const source = externalData || savedData || {};
+
+            businesses = Array.isArray(source.businesses) && source.businesses.length ? source.businesses : DEFAULT_BUSINESSES;
+            sponsoredAds = Array.isArray(source.sponsoredAds) && source.sponsoredAds.length ? source.sponsoredAds : DEFAULT_SPONSORED_ADS;
+            taxis = Array.isArray(source.taxis) && source.taxis.length ? source.taxis : DEFAULT_TAXIS;
+            pharmacies = Array.isArray(source.pharmacies) && source.pharmacies.length ? source.pharmacies : DEFAULT_PHARMACIES;
+        }
+
+        // ==========================================
+        // 3. SPONSORLU FİRMA REKLAM VİTRİNİ (SLIDER)
+        // ==========================================
+        let currentAdIndex = 0;
+        let adAutoplayInterval = null;
+        let isAdPlaying = true;
+
+        function renderAdSlider() {
+            const container = document.getElementById('adSliderContainer');
+            const counter = document.getElementById('adSlideCounter');
+
+            if (!sponsoredAds.length) {
+                counter.textContent = "0 / 0";
+                container.innerHTML = `
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center text-xs text-slate-300">
+                        Bu alanda yer almak ve işletmenizi tanıtmak için aşağıdaki Reklam Ver butonunu kullanabilirsiniz.
+                    </div>
+                `;
+                return;
+            }
+
+            if (currentAdIndex >= sponsoredAds.length) currentAdIndex = 0;
+            if (currentAdIndex < 0) currentAdIndex = sponsoredAds.length - 1;
+
+            const ad = sponsoredAds[currentAdIndex];
+            counter.textContent = `${currentAdIndex + 1} / ${sponsoredAds.length}`;
+
+            const initials = ad.name.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+            const cleanPhone = ad.phone.replace(/\D/g, '');
+            const waPhone = cleanPhone.startsWith('0') ? '9' + cleanPhone : cleanPhone;
+
+            const mediaBox = ad.image
+                ? `<div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 shadow-lg border-2 border-white/25 bg-navy-950">
+                       <img src="${ad.image}" alt="${ad.name}" onerror="this.style.display='none'" class="w-full h-full object-cover">
+                   </div>`
+                : `<div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br ${ad.accent || 'from-ocean-500 to-sky-400'} flex flex-col items-center justify-center shrink-0 shadow-lg border border-white/25">
+                       <span class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight">${initials}</span>
+                       <span class="text-[9px] uppercase tracking-widest text-white/90 font-bold mt-0.5">ERDEK</span>
+                   </div>`;
+
+            container.innerHTML = `
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 transition-all">
+                    <div class="flex items-start sm:items-center gap-4 sm:gap-5">
+                        ${mediaBox}
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="bg-amberbrand-400 text-navy-950 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                                    ${ad.badge || 'SPONSORLU'}
+                                </span>
+                                <span class="bg-sky-400/20 text-sky-200 border border-sky-300/30 text-[10.5px] font-bold px-2.5 py-0.5 rounded-full">
+                                    ${ad.category}
+                                </span>
+                            </div>
+                            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight">${ad.name}</h3>
+                            <p class="text-xs sm:text-sm text-slate-200/90 max-w-2xl leading-relaxed">${ad.slogan}</p>
+                            <div class="flex flex-wrap items-center gap-4 pt-1 text-xs text-sky-200/85">
+                                <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-amberbrand-400"></i> ${ad.loc}</span>
+                                <span class="flex items-center gap-1"><i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-400"></i> ${ad.phone}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex sm:flex-row md:flex-col items-stretch gap-2 w-full md:w-auto shrink-0">
+                        <a href="tel:${ad.phone.replace(/\s+/g, '')}" class="bg-amberbrand-400 hover:bg-amberbrand-500 text-navy-950 font-bold text-xs px-5 py-2.5 rounded-xl text-center transition-colors shadow-md flex items-center justify-center gap-1.5">
+                            <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+                            <span>Hemen Ara</span>
+                        </a>
+                        <a href="https://wa.me/${waPhone}?text=${encodeURIComponent('Merhaba, Erdek Şehir Rehberi üzerinden ulaşıyorum.')}" target="_blank" rel="noopener" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs px-5 py-2.5 rounded-xl text-center transition-colors flex items-center justify-center gap-1.5">
+                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function nextAdSlide() {
+            if (!sponsoredAds.length) return;
+            currentAdIndex = (currentAdIndex + 1) % sponsoredAds.length;
+            renderAdSlider();
+        }
+
+        function prevAdSlide() {
+            if (!sponsoredAds.length) return;
+            currentAdIndex = (currentAdIndex - 1 + sponsoredAds.length) % sponsoredAds.length;
+            renderAdSlider();
+        }
+
+        function startAdAutoplay() {
+            if (adAutoplayInterval) clearInterval(adAutoplayInterval);
+            adAutoplayInterval = setInterval(nextAdSlide, 4500);
+        }
+
+        function toggleAdAutoplay() {
+            const icon = document.getElementById('adPlayIcon');
+            const text = document.getElementById('adPlayText');
+            if (isAdPlaying) {
+                clearInterval(adAutoplayInterval);
+                isAdPlaying = false;
+                icon.setAttribute('data-lucide', 'play');
+                text.textContent = 'Başlat';
+            } else {
+                startAdAutoplay();
+                isAdPlaying = true;
+                icon.setAttribute('data-lucide', 'pause');
+                text.textContent = 'Durdur';
+            }
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 4. FİLTRELENEBİLİR & FOTOĞRAFLI İŞLETME REHBERİ
+        // ==========================================
+        function filterDirectoryTab(filter) {
+            currentDirectoryFilter = filter;
+            ['all', 'restoran', 'dukkan', 'konaklama'].forEach(key => {
+                const btn = document.getElementById(`tab-${key}`);
+                if (btn) {
+                    if (key === filter) {
+                        btn.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-navy-800 text-white transition-all";
+                    } else {
+                        btn.className = "px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-navy-800 transition-all";
+                    }
+                }
+            });
+            renderBusinessDirectory();
+        }
+
+        function liveFilterDirectory(val) {
+            currentSearchQuery = val.trim().toLowerCase();
+            renderBusinessDirectory();
+        }
+
+        function renderBusinessDirectory() {
+            const grid = document.getElementById('businessDirectoryGrid');
+            let filtered = currentDirectoryFilter === 'all'
+                ? businesses
+                : businesses.filter(b => b.type === currentDirectoryFilter);
+
+            if (currentSearchQuery) {
+                filtered = filtered.filter(b =>
+                    b.name.toLowerCase().includes(currentSearchQuery) ||
+                    b.tag.toLowerCase().includes(currentSearchQuery) ||
+                    b.desc.toLowerCase().includes(currentSearchQuery) ||
+                    b.loc.toLowerCase().includes(currentSearchQuery)
+                );
+            }
+
+            if (!filtered.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl p-8 border border-surface-border text-center text-xs text-slate-500 space-y-2">
+                        <p>Arama veya kategori filtresine uygun işletme bulunamadı.</p>
+                        <button onclick="resetFilters()" class="text-ocean-500 font-bold hover:underline">Filtreleri Temizle</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => {
+                let badgeStyle = 'bg-orange-50 text-orange-600 border-orange-100';
+                let catLabel = 'Yeme & İçme';
+
+                if (item.type === 'dukkan') {
+                    badgeStyle = 'bg-indigo-50 text-indigo-600 border-indigo-100';
+                    catLabel = 'Dükkan & Esnaf';
+                } else if (item.type === 'konaklama') {
+                    badgeStyle = 'bg-emerald-50 text-emerald-700 border-emerald-100';
+                    catLabel = 'Konaklama';
+                }
+
+                const imgSrc = item.image || CATEGORY_FALLBACK_IMAGES[item.type] || CATEGORY_FALLBACK_IMAGES.restoran;
+
+                return `
+                    <div onclick="openBusinessDetail('${item.id}')" class="soft-card cursor-pointer bg-white rounded-2xl overflow-hidden border border-surface-border flex flex-col justify-between group">
+                        <div>
+                            <div class="h-40 relative overflow-hidden bg-slate-100">
+                                <img src="${imgSrc}" alt="${item.name}" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/55 via-transparent to-transparent"></div>
+                                <span class="absolute top-3 right-3 text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs shadow-xs border ${badgeStyle}">
+                                    ${item.tag}
+                                </span>
+                                <span class="absolute bottom-2.5 left-3 text-[10px] font-bold uppercase tracking-wider text-white/95 bg-navy-900/70 backdrop-blur-xs px-2 py-0.5 rounded-md">
+                                    ${catLabel}
+                                </span>
+                            </div>
+
+                            <div class="p-4 pb-2">
+                                <h3 class="font-display font-bold text-base text-navy-800 leading-snug group-hover:text-ocean-500 transition-colors">${item.name}</h3>
+                                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed line-clamp-2">${item.desc}</p>
+                            </div>
+                        </div>
+
+                        <div class="px-4 pb-4 pt-2 mt-2 border-t border-slate-100 space-y-2.5">
+                            <div class="text-[11px] text-slate-500 flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-ocean-500 shrink-0"></i>
+                                <span class="truncate">${item.loc}</span>
+                            </div>
+                            <div class="flex items-center justify-between pt-0.5">
+                                <span class="text-xs font-bold text-navy-800 flex items-center gap-1">
+                                    <span class="text-amberbrand-400">★</span> ${item.rating || '4.8'}
+                                </span>
+                                <a href="tel:${item.phone.replace(/\s+/g, '')}" onclick="event.stopPropagation()" class="bg-ocean-50 hover:bg-ocean-500 hover:text-white text-ocean-600 font-semibold text-[11px] px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1">
+                                    <i data-lucide="phone" class="w-3 h-3"></i>
+                                    <span>${item.phone}</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function openBusinessDetail(id) {
+            const item = businesses.find(b => b.id === id);
+            if (!item) return;
+
+            const catNames = { restoran: 'YEME & İÇME', dukkan: 'DÜKKANLAR & ESNAF', konaklama: 'KONAKLAMA' };
+            const imgSrc = item.image || CATEGORY_FALLBACK_IMAGES[item.type] || CATEGORY_FALLBACK_IMAGES.restoran;
+            const cleanPhone = item.phone.replace(/\D/g, '');
+            const waPhone = cleanPhone.startsWith('0') ? '9' + cleanPhone : cleanPhone;
+
+            const detailHtml = `
+                <div class="space-y-4 text-xs">
+                    <div class="h-48 sm:h-56 rounded-2xl overflow-hidden bg-slate-100 relative">
+                        <img src="${imgSrc}" alt="${item.name}" onerror="this.style.display='none'" class="w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 bg-white/95 text-navy-800 font-bold text-[10px] px-3 py-1 rounded-full shadow-xs">
+                            ${item.tag}
+                        </span>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-navy-800 flex items-center gap-1">
+                                <span class="text-amberbrand-400 text-sm">★</span> ${item.rating || '4.8'} Müşteri Puanı
+                            </span>
+                            <span class="text-[11px] text-slate-400 font-medium">Erdek, Balıkesir</span>
+                        </div>
+                        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">${item.desc}</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-surface-bg border border-surface-border space-y-1.5">
+                        <div class="flex items-center gap-2 text-navy-800 font-semibold">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-ocean-500 shrink-0"></i>
+                            <span>${item.loc}</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-navy-800 font-semibold">
+                            <i data-lucide="phone" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                            <span>${item.phone}</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                        <a href="tel:${item.phone.replace(/\s+/g, '')}" class="bg-navy-800 hover:bg-ocean-600 text-white font-bold py-3 rounded-xl text-center flex items-center justify-center gap-1.5 transition-colors">
+                            <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            <span>Hemen Ara</span>
+                        </a>
+                        <a href="https://wa.me/${waPhone}?text=${encodeURIComponent('Merhaba, Erdek Şehir Rehberi üzerinden ulaşıyorum.')}" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-center flex items-center justify-center gap-1.5 transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            showModalUI(catNames[item.type] || 'ERDEK İŞLETME DETAYI', item.name, detailHtml);
+        }
+
+        function resetFilters() {
+            currentSearchQuery = '';
+            document.getElementById('heroSearchInput').value = '';
+            filterDirectoryTab('all');
+        }
+
+        // ==========================================
+        // 5. PRATİK BİLGİ ÖNİZLEME KARTLARI (ECZANE & TAKSİ)
+        // ==========================================
+        function renderPracticalPreviews() {
+            const pharmPreview = document.getElementById('onDutyPharmacyPreview');
+            const dutyPharms = pharmacies.filter(p => p.isOnDuty);
+
+            if (dutyPharms.length > 0) {
+                pharmPreview.innerHTML = dutyPharms.map(p => `
+                    <div class="p-2 rounded-xl bg-emerald-50/80 border border-emerald-200/70">
+                        <div class="font-bold text-xs text-emerald-900">${p.name}</div>
+                        <div class="text-[11px] text-emerald-700 font-semibold">${p.phone}</div>
+                    </div>
+                `).join('');
+            } else {
+                pharmPreview.innerHTML = `<p class="text-xs text-slate-500">Nöbetçi eczane listesi için tıklayın.</p>`;
+            }
+
+            const taxiPreview = document.getElementById('taxiPreviewCard');
+            if (taxis.length > 0) {
+                const topTaxi = taxis[0];
+                taxiPreview.innerHTML = `
+                    <div class="p-2 rounded-xl bg-amber-50/70 border border-amber-200/60">
+                        <div class="font-bold text-xs text-navy-800">${topTaxi.name}</div>
+                        <div class="text-[11px] text-amber-800 font-semibold">${topTaxi.phone} (+${Math.max(0, taxis.length - 1)} durak)</div>
+                    </div>
+                `;
+            } else {
+                taxiPreview.innerHTML = `<p class="text-xs text-slate-500">Erdek taksi durakları için tıklayın.</p>`;
+            }
+        }
+
+        // ==========================================
+        // 6. REKLAM VER & PRATİK BİLGİ MODALLARI
+        // ==========================================
+        function openAdvertiseModal() {
+            const html = `
+                <div class="space-y-4 text-xs">
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200/80 text-navy-800">
+                        <strong class="block text-sm mb-1">⭐ Ücretli Sponsorlu Vitrin Avantajları</strong>
+                        Firmanız ana sayfanın en üstündeki dönen vitrinde, firma fotoğrafı/logosu, sektör rozeti, iletişim telefonu ve WhatsApp bağlantısıyla Erdek ziyaretçilerine 7/24 gösterilir.
+                    </div>
+                    <form onsubmit="submitAdvertiseRequest(event)" class="space-y-3">
+                        <input type="text" required placeholder="İşletme Adınız" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-bg border border-surface-border">
+                        <input type="text" required placeholder="Yetkili Kişi & Telefon Numarası" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-bg border border-surface-border">
+                        <select class="w-full px-3.5 py-2.5 rounded-xl bg-surface-bg border border-surface-border font-medium">
+                            <option>1 Aylık Vitrin Tanıtımı</option>
+                            <option>3 Aylık Yaz Sezonu Paketi</option>
+                            <option>Yıllık Kurumsal Sponsorluk</option>
+                        </select>
+                        <button type="submit" class="w-full bg-navy-800 hover:bg-ocean-600 text-white font-semibold py-3 rounded-xl transition-colors">
+                            Reklam Başvurusu Gönder
+                        </button>
+                    </form>
+                </div>
+            `;
+            showModalUI('İŞLETME TANITIMI', 'Erdek Şehir Rehberi’nde Reklam Verin', html);
+        }
+
+        function submitAdvertiseRequest(e) {
+            e.preventDefault();
+            closeModal();
+            showToast('Reklam başvurunuz alındı! Ekibimiz en kısa sürede sizinle iletişime geçecektir.');
+        }
+
+        function openModal(modalKey) {
+            if (modalKey === 'eczane') {
+                const sorted = [...pharmacies].sort((a, b) => (b.isOnDuty ? 1 : 0) - (a.isOnDuty ? 1 : 0));
+                const listHtml = sorted.map(p => `
+                    <div class="p-4 rounded-2xl ${p.isOnDuty ? 'bg-emerald-50/80 border-2 border-emerald-500' : 'bg-surface-bg border border-surface-border'} flex items-center justify-between gap-3 text-xs">
+                        <div>
+                            ${p.isOnDuty
+                                ? '<span class="bg-emerald-600 text-white font-bold text-[10px] px-2.5 py-0.5 rounded-full">BUGÜN NÖBETÇİ</span>'
+                                : '<span class="bg-slate-200 text-slate-700 font-bold text-[10px] px-2.5 py-0.5 rounded-full">Erdek Eczanesi</span>'
+                            }
+                            <h4 class="font-bold text-sm text-navy-800 mt-1.5">${p.name}</h4>
+                            <p class="text-slate-600 mt-0.5">${p.address}</p>
+                            <p class="text-ocean-600 font-bold mt-1">${p.phone}</p>
+                        </div>
+                        <a href="tel:${p.phone.replace(/\s+/g, '')}" class="${p.isOnDuty ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-navy-800 hover:bg-ocean-600'} text-white font-semibold px-4 py-2.5 rounded-xl shrink-0 transition-colors">
+                            Hemen Ara
+                        </a>
+                    </div>
+                `).join('') || '<p class="text-xs text-slate-500">Kayıtlı eczane bulunamadı.</p>';
+
+                showModalUI('SAĞLIK & NÖBETÇİ ECZANE', 'Erdek Eczaneleri & Bugün Nöbetçi', `<div class="space-y-3">${listHtml}</div>`);
+                return;
+            }
+
+            if (modalKey === 'taksi') {
+                const listHtml = taxis.map(t => `
+                    <div class="p-4 rounded-2xl bg-surface-bg border border-surface-border flex items-center justify-between gap-3 text-xs">
+                        <div>
+                            <div class="font-bold text-navy-800 text-sm">${t.name}</div>
+                            <div class="text-slate-500 mt-0.5">${t.loc}</div>
+                        </div>
+                        <a href="tel:${t.phone.replace(/\s+/g, '')}" class="bg-amberbrand-500 hover:bg-amber-600 text-white font-bold px-3.5 py-2.5 rounded-xl shrink-0 transition-colors">
+                            ${t.phone}
+                        </a>
+                    </div>
+                `).join('') || '<p class="text-xs text-slate-500">Kayıtlı taksi durağı bulunamadı.</p>';
+
+                showModalUI('7/24 ULAŞIM', 'Erdek Nöbetçi Taksi Durakları', `<div class="space-y-2.5">${listHtml}</div>`);
+                return;
+            }
+
+            if (modalKey === 'hava-durumu') {
+                const dailyRows = liveWeatherState.daily.map(d => `
+                    <div class="px-4 py-3 flex items-center justify-between text-xs">
+                        <span class="font-bold text-navy-800 w-24">${d.day}</span>
+                        <span class="text-slate-600 flex items-center gap-1.5"><span>${d.emoji}</span><span>${d.desc}</span></span>
+                        <span class="font-bold text-navy-800">${d.max}° / <span class="text-slate-400 font-medium">${d.min}°</span></span>
+                    </div>
+                `).join('');
+
+                const weatherHtml = `
+                    <div class="bg-ocean-50 border border-ocean-100 rounded-2xl p-4 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-semibold text-ocean-600">Şu An • Erdek, Balıkesir</div>
+                            <div class="font-display font-extrabold text-2xl text-navy-800 mt-0.5">${liveWeatherState.temp}°C ${liveWeatherState.desc}</div>
+                            <div class="text-xs text-slate-500 mt-1">Nem: %${liveWeatherState.humidity} • Rüzgar: ${liveWeatherState.wind} km/s</div>
+                        </div>
+                        <span class="text-4xl">${liveWeatherState.emoji}</span>
+                    </div>
+                    <div class="divide-y divide-slate-100 border border-surface-border rounded-2xl overflow-hidden">
+                        ${dailyRows}
+                    </div>
+                `;
+                showModalUI('METEOROLOJİ • OPEN-METEO CANLI', 'Erdek 5 Günlük Hava Tahmini', weatherHtml);
+                return;
+            }
+
+            const staticModals = {
+                "ulasim": {
+                    tag: "YOL TARİFİ & SEFERLER",
+                    title: "Erdek'e Nasıl Gidilir & Şehir İçi Ulaşım",
+                    html: `
+                        <div class="space-y-3 text-xs">
+                            <div class="p-4 rounded-2xl bg-ocean-50 border border-ocean-100">
+                                <h4 class="font-bold text-sm text-navy-800 mb-1">🚢 İstanbul'dan Deniz Yolu (İDO)</h4>
+                                <p class="text-slate-600 leading-relaxed">Yenikapı veya Bostancı'dan İDO hızlı feribotu ile <strong>Bandırma</strong>'ya (2 saat 15 dk) geçebilir, iskele karşısından kalkan Erdek dolmuşlarıyla 20 dakikada Erdek merkeze ulaşabilirsiniz.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-surface-bg border border-surface-border">
+                                <h4 class="font-bold text-sm text-navy-800 mb-1">⛴️ Gestaş Erdek İskele Adalar Feribotu</h4>
+                                <p class="text-slate-600 leading-relaxed">Erdek İskelesi'nden <strong>Avşa Adası, Marmara Adası, Balıklı ve Tekirdağ</strong> yönüne her gün düzenli arabalı vapur seferleri yapılmaktadır.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-surface-bg border border-surface-border">
+                                <h4 class="font-bold text-sm text-navy-800 mb-1">🚐 Bandırma - Erdek Dolmuş Saatleri</h4>
+                                <p class="text-slate-600 leading-relaxed">Bandırma - Erdek hattı 06:45 - 23:30 arası her 15 dakikada bir karşılıklı olarak hareket etmektedir.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-surface-bg border border-surface-border">
+                                <h4 class="font-bold text-sm text-navy-800 mb-1">🚗 Karayolu ile Ulaşım</h4>
+                                <p class="text-slate-600 leading-relaxed">Bursa üzerinden Karacabey - Bandırma D200 karayolunu takip ederek yaklaşık 1,5 saatte; Balıkesir merkezden ise Susurluk - Bandırma güzergahıyla 1 saat 15 dakikada Erdek'e ulaşabilirsiniz.</p>
+                            </div>
+                        </div>
+                    `
+                },
+                "hastane": {
+                    tag: "ACİL & SAĞLIK",
+                    title: "Hastaneler & Sağlık Kuruluşları",
+                    html: `
+                        <div class="p-4 rounded-2xl bg-surface-bg border border-surface-border text-xs space-y-2">
+                            <h4 class="font-bold text-sm text-navy-800">Erdek Neyyire Sıtkı Devlet Hastanesi</h4>
+                            <p class="text-slate-600">Atatürk Mah. Bandırma Yolu Üzeri No:42, Erdek / Balıkesir</p>
+                            <div class="pt-2 flex flex-wrap gap-2">
+                                <a href="tel:02668351015" class="bg-ocean-500 text-white font-semibold px-4 py-2.5 rounded-xl">Santral: 0266 835 10 15</a>
+                                <a href="tel:112" class="bg-rose-600 text-white font-semibold px-4 py-2.5 rounded-xl">Acil: 112</a>
+                            </div>
+                        </div>
+                    `
+                },
+                "atm": {
+                    tag: "BANKACILIK",
+                    title: "Erdek ATM ve Banka Noktaları",
+                    html: `
+                        <div class="space-y-2 text-xs">
+                            <div class="p-3 rounded-xl bg-surface-bg border border-surface-border"><strong>Cumhuriyet Meydanı Ortak ATM Noktası:</strong> Ziraat Bankası, İş Bankası, Halkbank, VakıfBank</div>
+                            <div class="p-3 rounded-xl bg-surface-bg border border-surface-border"><strong>Hükümet Caddesi Şubeler:</strong> Garanti BBVA, Yapı Kredi, Akbank, DenizBank</div>
+                            <div class="p-3 rounded-xl bg-surface-bg border border-surface-border"><strong>Sahil Yolu ATM:</strong> İskele Meydanı Park Yanı Ortak ATM</div>
+                        </div>
+                    `
+                }
+            };
+
+            const data = staticModals[modalKey];
+            if (!data) return;
+            showModalUI(data.tag, data.title, data.html);
+        }
+
+        function showModalUI(tag, title, contentHtml) {
+            document.getElementById('modalTag').textContent = tag;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalContent').innerHTML = contentHtml;
+
+            const modal = document.getElementById('guideModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('guideModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function handleHeroSearch(e) {
+            e.preventDefault();
+            const query = document.getElementById('heroSearchInput').value.trim();
+            if (!query) {
+                showToast('Lütfen aramak istediğiniz kelimeyi yazın (örn: balık, zeytin, otel).');
+                return;
+            }
+            liveFilterDirectory(query);
+            document.getElementById('isletme-rehberi').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function focusHeroSearch() {
+            const input = document.getElementById('heroSearchInput');
+            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => input.focus(), 300);
+        }
+
+        function handleNewsletter(e) {
+            e.preventDefault();
+            const emailInput = document.getElementById('newsletterEmail');
+            if (emailInput && emailInput.value.trim()) {
+                showToast(`${emailInput.value.trim()} Erdek bültenine kaydedildi!`);
+                emailInput.value = '';
+            }
+        }
+
+        function toggleMobileMenu() {
+            const panel = document.getElementById('mobileMenuPanel');
+            const icon = document.getElementById('mobileMenuIcon');
+            const isHidden = panel.classList.contains('hidden');
+            if (isHidden) {
+                panel.classList.remove('hidden');
+                icon.setAttribute('data-lucide', 'x');
+            } else {
+                panel.classList.add('hidden');
+                icon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+
+        let toastTimeout = null;
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        // Başlangıç Yüklemeleri
+        initSiteData();
+        fetchErdekLiveWeather();
+        renderAdSlider();
+        startAdAutoplay();
+        renderBusinessDirectory();
+        renderPracticalPreviews();
+    </script>
+</body>
+</html>
+```
