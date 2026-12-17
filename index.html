@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Erdek Şehir Rehberi | Marmara'nın İncisi Erdek</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -914,8 +917,8 @@
           </svg>
         </button>
         <div class="weather-pill" onclick="openWeatherModal()">
-          <span>⛅</span>
-          <span id="navTemp">14°C</span>
+          <span id="navWeatherIcon">⛅</span>
+          <span id="navTemp">--°C</span>
         </div>
         <button class="icon-btn mobile-menu-btn" aria-label="Menü" onclick="toggleMobileMenu()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
@@ -970,19 +973,19 @@
       <div class="weather-card">
         <div class="wc-top">
           <span class="wc-label">ERDEK CANLI HAVA DURUMU</span>
-          <span class="wc-live" id="weatherStatusBadge">Canlı</span>
+          <span class="wc-live" id="weatherStatusBadge">Yükleniyor</span>
         </div>
         <div class="wc-main">
           <div>
-            <div class="wc-temp" id="heroTemp">14°C</div>
-            <div class="wc-desc" id="heroWeatherDesc">Parçalı Bulutlu</div>
+            <div class="wc-temp" id="heroTemp">--°C</div>
+            <div class="wc-desc" id="heroWeatherDesc">Güncelleniyor...</div>
           </div>
           <div style="font-size:2.8rem;" id="heroWeatherIcon">⛅</div>
         </div>
         <div class="wc-grid">
-          <div><span>Nem</span><strong id="heroHumidity">%68</strong></div>
-          <div><span>Rüzgar</span><strong id="heroWind">14 km/s</strong></div>
-          <div><span>En Yüksek</span><strong id="heroMaxTemp">16°C</strong></div>
+          <div><span>Nem</span><strong id="heroHumidity">--%</strong></div>
+          <div><span>Rüzgar</span><strong id="heroWind">-- km/s</strong></div>
+          <div><span>En Yüksek</span><strong id="heroMaxTemp">--°C</strong></div>
         </div>
       </div>
     </div>
@@ -1523,9 +1526,11 @@
 
     // LIVE ERDEK WEATHER (OPEN-METEO)
     async function loadErdekWeather() {
+      const badge = document.getElementById('weatherStatusBadge');
       try {
         const url = 'https://api.open-meteo.com/v1/forecast?latitude=40.3983&longitude=27.7931&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=temperature_2m_max&timezone=Europe%2FIstanbul';
-        const res = await fetch(url);
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
         const cur = json.current;
         const temp = Math.round(cur.temperature_2m) + '°C';
@@ -1546,14 +1551,17 @@
         const [desc, icon] = codeMap[cur.weather_code] || ['Parçalı Bulutlu', '⛅'];
 
         document.getElementById('navTemp').textContent = temp;
+        document.getElementById('navWeatherIcon').textContent = icon;
         document.getElementById('heroTemp').textContent = temp;
         document.getElementById('heroWeatherDesc').textContent = desc;
         document.getElementById('heroWeatherIcon').textContent = icon;
         document.getElementById('heroHumidity').textContent = hum;
         document.getElementById('heroWind').textContent = wind;
         document.getElementById('heroMaxTemp').textContent = maxT;
+        badge.textContent = 'Canlı';
       } catch (e) {
-        // Bağlantı hatasında varsayılan 14°C görünümü korunur
+        document.getElementById('heroWeatherDesc').textContent = 'Bağlantı hatası';
+        badge.textContent = 'Çevrimdışı';
       }
     }
 
