@@ -1,114 +1,149 @@
-// Erdek Şehir Rehberi - Başlangıç Veri Dosyası
+// Erdek Şehir Rehberi - Güncel Veri Dosyası (17.12.2026 09:01:12)
 window.ERDEK_SITE_DATA = {
   "places": [
     {
-      "id": "p1",
+      "id": "p_1797487261725",
       "category": "Yeme & İçme",
-      "name": "Erdek Sahil Balık Restoranı",
-      "tag": "Deniz Ürünleri & Meze",
-      "desc": "Kapıdağ körfezine karşı günlük taze mevsim balıkları ve Ege mezeleri.",
-      "location": "Yalı Mah. Sahil Bandı, Erdek",
-      "phone": "0266 835 14 20",
+      "name": "Tolganın Mutfağı",
+      "tag": "Yeme & İçme",
+      "desc": "Fırında Sandviç, Hamburger, Ayvalık Tostu, Wrap, Mevsimlik Doğal İçecekler, Meze Çeşitleri",
+      "location": "Yalı Mah. 18 Eylül Cad. No:14",
+      "phone": "05368361098",
       "image": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "id": "p2",
-      "category": "Yeme & İçme",
-      "name": "Zeytinli Kahvaltı & Kafe",
-      "tag": "Serpme Kahvaltı & Kahve",
-      "desc": "Yöresel Erdek zeytini, ev yapımı reçeller ve deniz manzaralı kahvaltı keyfi.",
-      "location": "Zeytinli Mah. İskele Karşısı, Erdek",
-      "phone": "0266 835 22 45",
-      "image": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "id": "p3",
-      "category": "Konaklama",
-      "name": "Mavi Körfez Butik Otel",
-      "tag": "Denize Sıfır Otel",
-      "desc": "Çuğra sahilinde aile konseptli, klimalı ve balkonlu modern odalar.",
-      "location": "Atatürk Mah. Çuğra Mevkii, Erdek",
-      "phone": "0266 835 30 10",
-      "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "id": "p4",
-      "category": "Konaklama",
-      "name": "Kapıdağ Taş Konak Apart",
-      "tag": "Apart & Aile Odası",
-      "desc": "Merkeze ve plaja yürüme mesafesinde tam donanımlı mutfaklı apart daireler.",
-      "location": "Alaettin Mah. Erdek",
-      "phone": "0532 410 10 25",
-      "image": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "id": "p5",
-      "category": "Dükkanlar & Esnaf",
-      "name": "Kapıdağ Doğal Zeytin & Zeytinyağı",
-      "tag": "Yöresel Ürünler & Şarküteri",
-      "desc": "Erdek ve Kapıdağ bahçelerinden soğuk sıkım sızma zeytinyağı ve seçme zeytin çeşitleri.",
-      "location": "Pazar Caddesi No:28, Erdek",
-      "phone": "0266 835 41 18",
-      "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=80"
     }
   ],
   "ads": [
     {
-      "id": "ad1",
-      "title": "Kapıdağ Zeytinyağı & Gurme",
-      "category": "Yöresel Ürünler",
-      "desc": "Erdek bahçelerinden erken hasat soğuk sıkım zeytinyağlarında %15 açılış indirimi!",
-      "phone": "0266 835 41 18",
-      "whatsapp": "905320000001",
-      "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=80"
-    },
-    {
-      "id": "ad2",
-      "title": "Yakamoz Sahil Restoran",
-      "category": "Yeme & İçme",
-      "desc": "Gün batımında canlı fasıl ve taze deniz mahsulleri için rezervasyonunuzu hemen yapın.",
-      "phone": "0266 835 19 90",
-      "whatsapp": "905320000002",
+      "id": "ad_1797487125621",
+      "title": "Tolganın Mutfağı",
+      "category": "Restoran",
+      "desc": "Fırında Sandviç, Hamburger, Ayvalık Tostu, Wrap, Mevsimlik Doğal İçecekler, Meze Çeşitleri",
+      "phone": "05368361087",
+      "whatsapp": "05368361087",
       "image": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80"
     }
   ],
   "pharmacies": [
     {
-      "id": "ph1",
-      "name": "Körfez Eczanesi",
-      "address": "Yalı Mah. Hükümet Cad. No:14, Erdek",
-      "phone": "0266 835 12 34",
-      "onDuty": true
-    },
-    {
-      "id": "ph2",
-      "name": "Sahil Eczanesi",
-      "address": "Atatürk Mah. Neyyire Sıtkı Cad. No:42, Erdek",
-      "phone": "0266 835 28 90",
+      "id": "ph_1797486882289",
+      "name": "Yüksel Eczanesi",
+      "address": "Atatürk Mah. İnönü Cad. No:27",
+      "phone": "02668358080",
       "onDuty": false
     },
     {
-      "id": "ph3",
-      "name": "Çınar Eczanesi",
-      "address": "Halitpaşa Mah. Pazar Yeri Karşısı, Erdek",
-      "phone": "0266 835 33 11",
+      "id": "ph_1797486850734",
+      "name": "Yıldızdağ Eczanesi",
+      "address": "Yalı Mah. 18 Eylül Cad. No:14",
+      "phone": "02668456654",
+      "onDuty": false
+    },
+    {
+      "id": "ph_1797486811832",
+      "name": "Yeni Eczanesi",
+      "address": "Yalı Mah. Pazar Meydanı No:4",
+      "phone": "02668351252",
+      "onDuty": false
+    },
+    {
+      "id": "ph_1797486766963",
+      "name": "Sıhhat Eczanesi",
+      "address": "Yalı Mah. Pazar Cad. No:11",
+      "phone": "02668458121",
+      "onDuty": false
+    },
+    {
+      "id": "ph_1797486729874",
+      "name": "Önkal Eczanesi",
+      "address": "Yalı Mah. Hükümet Cad. No:52",
+      "phone": "02668356688",
+      "onDuty": false
+    },
+    {
+      "id": "ph_1797486697747",
+      "name": "Önder Eczanesi",
+      "address": "Yalı Mah. Pazar Meydanı No:24",
+      "phone": "02668352528",
+      "onDuty": false
+    },
+    {
+      "id": "ph_1797486659766",
+      "name": "Hacettepe Eczanesi",
+      "address": "Yalı Mah. Hükümet Cad. No:3",
+      "phone": "02668356667",
+      "onDuty": false
+    },
+    {
+      "id": "ph_1797486623689",
+      "name": "Gül Eczanesi",
+      "address": "Yalı Mah. Okul Cad. No:11",
+      "phone": "02668353946",
+      "onDuty": false
+    },
+    {
+      "id": "ph_1797486587380",
+      "name": "Funda Eczanesi",
+      "address": "Yalı Mah. Hükümet Cad. No:4",
+      "phone": "02668356181",
+      "onDuty": false
+    },
+    {
+      "id": "ph_1797486552680",
+      "name": "Erdek Eczanesi",
+      "address": "Yalı Mah. Hamit Nural Cad. No:9",
+      "phone": "02668353527",
+      "onDuty": false
+    },
+    {
+      "id": "ph_1797486511531",
+      "name": "Doğa Eczanesi",
+      "address": "Yalı Mah. Bandırma Cad. No:4",
+      "phone": "02668455252",
       "onDuty": false
     }
   ],
   "taxis": [
     {
-      "id": "tx1",
-      "name": "Erdek Merkez Taksi Durağı",
-      "location": "Cumhuriyet Meydanı, Erdek",
-      "phone": "0266 835 11 11",
+      "id": "tx_1797486432890",
+      "name": "Berke Taksi",
+      "location": "Halitpaşa Mahallesi",
+      "phone": "05400017131",
       "hours": "7/24 Nöbetçi Hizmet"
     },
     {
+      "id": "tx1",
+      "name": "Meydan Taksi",
+      "location": "Cami Meydanı, Halitpaşa Mah.",
+      "phone": "0266 835 11 55",
+      "hours": "Taksi durağı"
+    },
+    {
       "id": "tx2",
-      "name": "Çuğra Sahil Taksi",
-      "location": "Çuğra Mevkii, Erdek",
-      "phone": "0266 835 24 24",
-      "hours": "7/24 Hizmet"
+      "name": "Garaj Taksi",
+      "location": "Erdek Otogarı",
+      "phone": "0266 835 32 46",
+      "hours": "Taksi durağı"
+    },
+    {
+      "id": "tx3",
+      "name": "Erdek Taksi",
+      "location": "Hürriyet Cad., Yalı Mah.",
+      "phone": "0266 835 16 86",
+      "hours": "Taksi durağı"
+    },
+    {
+      "id": "tx4",
+      "name": "Kapıdağ Sahil Taksi",
+      "location": "Pazar Meydanı",
+      "phone": "0266 835 12 80",
+      "hours": "Taksi durağı"
+    },
+    {
+      "id": "tx5",
+      "name": "Deniz Taksi",
+      "location": "Yalı Mah.",
+      "phone": "05316936199",
+      "hours": "Taksi durağı"
     }
   ]
 };
