@@ -475,7 +475,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 32px;
+      margin-bottom: 36px;
     }
     .ad-cta-left {
       display: flex;
@@ -531,64 +531,6 @@
       background: none;
       border: none;
       font-family: inherit;
-    }
-
-    /* DISCOVER CATEGORIES */
-    .cat-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      margin-bottom: 36px;
-    }
-    @media (min-width: 680px) {
-      .cat-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .cat-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .cat-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.07);
-    }
-    .cat-img-wrap {
-      position: relative;
-      height: 165px;
-    }
-    .cat-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .cat-badge-icon {
-      position: absolute;
-      bottom: -18px;
-      left: 18px;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
-    }
-    .cat-body {
-      padding: 26px 18px 18px;
-    }
-    .cat-body h3 {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-    .cat-body p {
-      font-size: 0.85rem;
-      color: var(--muted);
     }
 
     /* FILTER TABS */
@@ -777,6 +719,126 @@
       justify-content: space-between;
     }
 
+    /* NOSTALJİ ERDEK INSTAGRAM CARD */
+    .nostalji-section {
+      margin-bottom: 32px;
+    }
+    .nostalji-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(125deg, #111827 0%, #1F2937 55%, #0F172A 100%);
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      box-shadow: 0 18px 36px rgba(11, 29, 54, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    @media (min-width: 780px) {
+      .nostalji-card {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+    .nostalji-content {
+      padding: 28px 24px;
+      position: relative;
+      z-index: 2;
+    }
+    @media (min-width: 780px) {
+      .nostalji-content { padding: 36px 38px; }
+    }
+    .nostalji-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #FCD34D;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+    .nostalji-content h2 {
+      font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+    }
+    .nostalji-content p {
+      font-size: 0.92rem;
+      color: #CBD5E1;
+      margin-bottom: 22px;
+      max-width: 480px;
+    }
+    .nostalji-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-ig {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 12px 20px;
+      border-radius: 13px;
+      box-shadow: 0 8px 20px rgba(221, 42, 123, 0.32);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-ig:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .btn-archive {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #F8FAFC;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 12px 18px;
+      border-radius: 13px;
+    }
+    .nostalji-media {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+    }
+    @media (min-width: 780px) {
+      .nostalji-media { height: 100%; min-height: 270px; }
+    }
+    .nostalji-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(38%) contrast(1.06) brightness(0.88);
+      display: block;
+    }
+    .nostalji-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(17, 24, 39, 0.85) 0%, rgba(17, 24, 39, 0.1) 55%);
+    }
+    @media (max-width: 779px) {
+      .nostalji-media::after {
+        background: linear-gradient(180deg, rgba(17, 24, 39, 0.78) 0%, rgba(17, 24, 39, 0.1) 60%);
+      }
+    }
+
     /* HOW TO GET THERE BANNER */
     .transport-banner {
       background: #fff;
@@ -902,11 +964,12 @@
 
       <nav class="nav-links">
         <a href="#">Ana Sayfa</a>
-        <a href="#kesfet">Keşfet</a>
+        <a href="#isletmeler" onclick="filterPlaces('ALL')">İşletmeler</a>
         <a href="#isletmeler" onclick="filterPlaces('Yeme & İçme')">Yeme & İçme</a>
         <a href="#isletmeler" onclick="filterPlaces('Dükkanlar & Esnaf')">Dükkanlar</a>
         <a href="#isletmeler" onclick="filterPlaces('Konaklama')">Konaklama</a>
         <a href="#pratik">Pratik Bilgiler</a>
+        <a href="#nostalji">Nostalji Erdek</a>
         <a href="#ulasim">Ulaşım</a>
       </nav>
 
@@ -930,11 +993,12 @@
 
     <div id="mobileDrawer" class="mobile-drawer">
       <a href="#" onclick="toggleMobileMenu()">Ana Sayfa</a>
-      <a href="#kesfet" onclick="toggleMobileMenu()">Erdek'i Keşfet</a>
+      <a href="#isletmeler" onclick="filterPlaces('ALL'); toggleMobileMenu()">İşletmeler & Mekanlar</a>
       <a href="#isletmeler" onclick="filterPlaces('Yeme & İçme'); toggleMobileMenu()">Yeme & İçme</a>
       <a href="#isletmeler" onclick="filterPlaces('Dükkanlar & Esnaf'); toggleMobileMenu()">Dükkanlar & Esnaf</a>
       <a href="#isletmeler" onclick="filterPlaces('Konaklama'); toggleMobileMenu()">Konaklama</a>
       <a href="#pratik" onclick="toggleMobileMenu()">Nöbetçi Eczane & Taksi</a>
+      <a href="#nostalji" onclick="toggleMobileMenu()">Nostalji Erdek (Instagram)</a>
       <a href="#ulasim" onclick="toggleMobileMenu()">Ulaşım Rehberi</a>
     </div>
   </header>
@@ -1027,48 +1091,6 @@
       <button class="btn-blue" onclick="openModal('advertiseModal')">Burada Reklam Ver →</button>
     </div>
 
-    <!-- ERDEK'İ KEŞFET KATEGORİLERİ -->
-    <section id="kesfet">
-      <div class="sec-head">
-        <h2>Erdek’i Keşfet</h2>
-        <button class="sec-link" onclick="jumpToCategory('ALL')">Tüm İşletmeleri Gör →</button>
-      </div>
-      <div class="cat-grid">
-        <div class="cat-card" onclick="jumpToCategory('Yeme & İçme')">
-          <div class="cat-img-wrap">
-            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Yeme ve İçme" />
-            <div class="cat-badge-icon" style="background:#EA580C;">🍽️</div>
-          </div>
-          <div class="cat-body">
-            <h3>Yeme & İçme</h3>
-            <p>Balık restoranları, sahil kafeleri ve lezzet durakları</p>
-          </div>
-        </div>
-
-        <div class="cat-card" onclick="jumpToCategory('Dükkanlar & Esnaf')">
-          <div class="cat-img-wrap">
-            <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=800&q=80" alt="Dükkanlar ve Esnaf" />
-            <div class="cat-badge-icon" style="background:#1D64D8;">🛍️</div>
-          </div>
-          <div class="cat-body">
-            <h3>Dükkanlar & Esnaf</h3>
-            <p>Kapıdağ zeytinyağı, yöresel ürünler ve yerel esnaf</p>
-          </div>
-        </div>
-
-        <div class="cat-card" onclick="jumpToCategory('Konaklama')">
-          <div class="cat-img-wrap">
-            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80" alt="Konaklama" />
-            <div class="cat-badge-icon" style="background:#16A34A;">🏨</div>
-          </div>
-          <div class="cat-body">
-            <h3>Konaklama</h3>
-            <p>Sahil otelleri, apartlar ve aile pansiyonları</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- İŞLETMELER & MEKANLAR -->
     <section id="isletmeler">
       <div class="sec-head">
@@ -1140,6 +1162,33 @@
       </div>
     </section>
 
+    <!-- NOSTALJİ ERDEK INSTAGRAM BÖLÜMÜ -->
+    <section id="nostalji" class="nostalji-section">
+      <div class="nostalji-card">
+        <div class="nostalji-content">
+          <div class="nostalji-badge">📸 Tarihi Fotoğraf Arşivi</div>
+          <h2>Nostalji Erdek’te Zaman Yolculuğu</h2>
+          <p>1900’lerden günümüze Erdek’in eski sokakları, anıları, çeşmeleri ve unutulmaz hikayelerini Instagram sayfamızda keşfedin.</p>
+          <div class="nostalji-actions">
+            <a href="https://www.instagram.com/erdekarsivi/" target="_blank" rel="noopener noreferrer" class="btn-ig">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              Instagram’da Takip Et
+            </a>
+            <a href="https://nostaljierdek.com" target="_blank" rel="noopener noreferrer" class="btn-archive">
+              Arşivi İncele ↗
+            </a>
+          </div>
+        </div>
+        <div class="nostalji-media">
+          <img src="https://images.unsplash.com/photo-1505832018823-50331d70d237?auto=format&fit=crop&w=900&q=80" alt="Nostalji Erdek" />
+        </div>
+      </div>
+    </section>
+
     <!-- ULAŞIM BANNER -->
     <section id="ulasim" class="transport-banner">
       <div>
@@ -1168,6 +1217,7 @@
         <h4>Pratik Rehber</h4>
         <a href="javascript:void(0)" onclick="openModal('pharmacyModal')">Nöbetçi Eczaneler</a>
         <a href="javascript:void(0)" onclick="openModal('taxiModal')">Nöbetçi Taksi</a>
+        <a href="#nostalji">Nostalji Erdek</a>
         <a href="javascript:void(0)" onclick="openModal('advertiseModal')">Reklam Ver</a>
       </div>
     </div>
