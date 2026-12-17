@@ -9,7 +9,7 @@ window.ERDEK_SITE_DATA = {
       "desc": "Fırında Sandviç, Hamburger, Ayvalık Tostu, Wrap, Mevsimlik Doğal İçecekler, Meze Çeşitleri",
       "location": "Yalı Mah. 18 Eylül Cad. No:14",
       "phone": "05368361098",
-      "image": "https://resmim.net/i/22297.HtJNVc"
+      "image": " https://megaresim.com/upload/237db261.webp"
     }
   ],
   "ads": [
@@ -20,7 +20,7 @@ window.ERDEK_SITE_DATA = {
       "desc": "Fırında Sandviç, Hamburger, Ayvalık Tostu, Wrap, Mevsimlik Doğal İçecekler, Meze Çeşitleri",
       "phone": "05368361087",
       "whatsapp": "05368361087",
-      "image": "https://resmim.net/i/22297.HtJNVc"
+      "image": " https://megaresim.com/upload/237db261.webp"
     }
   ],
   "pharmacies": [
